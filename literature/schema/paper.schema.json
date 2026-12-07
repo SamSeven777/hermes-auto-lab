@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runyu-lab.local/schema/paper.schema.json",
+  "title": "Runyu Lab Canonical Paper Record",
+  "type": "object",
+  "required": ["schema_version", "paper_id", "title", "publication_type", "identifiers", "versions", "curation"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "paper_id": {"type": "string", "pattern": "^paper:[a-z0-9][a-z0-9._:-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "subtitle": {"type": ["string", "null"]},
+    "abstract": {"type": ["string", "null"]},
+    "publication_type": {"enum": ["primary-research", "review", "systematic-review", "meta-analysis", "protocol", "preprint", "commentary", "methods", "correction", "retraction-notice"]},
+    "journal": {"type": ["string", "null"]},
+    "year": {"type": ["integer", "null"], "minimum": 1600, "maximum": 2200},
+    "identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doi": {"type": ["string", "null"], "pattern": "^10\\.[0-9]{4,9}/\\S+$"},
+        "pmid": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+        "pmcid": {"type": ["string", "null"], "pattern": "^PMC[0-9]+$"},
+        "arxiv": {"type": ["string", "null"]},
+        "repository_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["position", "display_name"],
+        "additionalProperties": false,
+        "properties": {
+          "position": {"type": "integer", "minimum": 1},
+          "display_name": {"type": "string"},
+          "family": {"type": ["string", "null"]},
+          "given": {"type": ["string", "null"]},
+          "orcid": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "systems": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "tags": {"type": "array", "items": {"type": "string", "pattern": "^[a-z-]+:.+$"}, "uniqueItems": true},
+    "accessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["database", "accession"],
+        "additionalProperties": false,
+        "properties": {
+          "database": {"type": "string"},
+          "accession": {"type": "string"},
+          "url": {"type": ["string", "null"], "format": "uri"}
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relation_type", "target_paper_id"],
+        "additionalProperties": false,
+        "properties": {
+          "relation_type": {"enum": ["preprint-of", "published-as", "corrects", "corrected-by", "retracts", "retracted-by", "comments-on", "protocol-for", "supplement-to"]},
+          "target_paper_id": {"type": "string"}
+        }
+      }
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/version"}
+    },
+    "curation": {
+      "type": "object",
+      "required": ["status", "verified_at", "verified_by", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"type": "string"},
+        "verified_at": {"type": "string", "format": "date-time"},
+        "verified_by": {"type": "string"},
+        "sources": {"type": "array", "items": {"type": "string", "format": "uri"}, "minItems": 1, "uniqueItems": true},
+        "issues": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "version": {
+      "type": "object",
+      "required": ["version_id", "version_type", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "version_id": {"type": "string", "pattern": "^version:[a-z0-9][a-z0-9._:-]+$"},
+        "version_type": {"enum": ["source-observation", "publisher-VOR", "accepted-manuscript", "preprint", "author-copy", "repository-copy", "metadata-only"]},
+        "published_at": {"type": ["string", "null"], "format": "date"},
+        "license": {"type": ["string", "null"]},
+        "access_scope": {"enum": ["public", "research-internal", "metadata-only"]},
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["file_id", "role", "sha256", "bytes", "mime_type", "path", "source_url", "verified_at"],
+            "additionalProperties": false,
+            "properties": {
+              "file_id": {"type": "string"},
+              "role": {"enum": ["main", "supplement", "data", "correction", "cover", "other"]},
+              "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "bytes": {"type": "integer", "minimum": 1},
+              "mime_type": {"type": "string"},
+              "path": {"type": "string"},
+              "source_url": {"type": "string", "format": "uri"},
+              "retrieval_method": {"type": ["string", "null"]},
+              "verified_at": {"type": "string", "format": "date-time"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

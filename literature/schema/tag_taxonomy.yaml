@@ -1,0 +1,140 @@
+schema_version: 1
+updated: '2026-07-30'
+owner: lily
+policy: controlled
+unknown_tag_policy: store_as_suggestion_until_curated
+namespaces:
+  topic:
+    description: Scientific subject or named biological program.
+    extensible: true
+    seed_values:
+      - STING
+      - cGAS-STING
+      - cDC1
+      - dendritic-cells
+      - tumor-acidity
+      - immunotherapy
+      - tumor-microenvironment
+      - spatial-transcriptomics
+  disease:
+    description: Disease or tumor context.
+    extensible: true
+    seed_values:
+      - HCC
+      - NSCLC
+      - lung-cancer
+      - head-and-neck-cancer
+      - HPV-associated-cancer
+      - metastatic-cancer
+  mechanism:
+    description: Mechanistic process or pathway.
+    extensible: true
+    seed_values:
+      - type-I-IFN
+      - antigen-presentation
+      - T-cell-priming
+      - innate-sensing
+      - extracellular-acidosis
+      - lysosomal-acidification
+      - nanoparticle-delivery
+  system:
+    description: Organism or experimental system; multiple values allowed.
+    extensible: false
+    values:
+      - human
+      - mouse
+      - rat
+      - other-animal
+      - organoid
+      - ex-vivo
+      - cell-line
+      - primary-cell
+      - in-vitro
+      - computational
+  study:
+    description: Publication and evidence class.
+    extensible: false
+    values:
+      - primary-research
+      - review
+      - systematic-review
+      - meta-analysis
+      - protocol
+      - preprint
+      - commentary
+      - methods
+      - correction
+      - retraction-notice
+  method:
+    description: Experimental or analytical method.
+    extensible: true
+    seed_values:
+      - Xenium
+      - scRNA-seq
+      - spatial-transcriptomics
+      - flow-cytometry
+      - IHC
+      - multiplex-IHC
+      - mouse-tumor-model
+      - nanoparticle-formulation
+      - phosphoproteomics
+      - clinical-cohort
+  evidence:
+    description: Role or direction of the finding.
+    extensible: false
+    values:
+      - mechanistic
+      - correlative
+      - translational
+      - methodological
+      - supportive
+      - contradictory
+      - null
+      - inconclusive
+  status:
+    description: Curatorial and processing state.
+    extensible: false
+    values:
+      - discovered
+      - metadata-verified
+      - file-verified
+      - extracted
+      - curator-reviewed
+      - indexed
+      - access-blocked
+      - invalid-artifact
+      - needs-ocr
+      - needs-manual-review
+      - metadata-conflict
+      - superseded
+      - retracted
+  access:
+    description: File version and access provenance.
+    extensible: false
+    values:
+      - publisher-VOR
+      - accepted-manuscript
+      - PMC
+      - repository
+      - preprint
+      - author-copy
+      - metadata-only
+      - supplementary
+      - subscription-internal
+  collection:
+    description: Named lab-wide corpus or acquisition source; not a project.
+    extensible: true
+    seed_values:
+      - Gao-lab-publications
+      - Runyu-lab-library
+rules:
+  separator: ':'
+  canonical_form: '<namespace>:<value>'
+  case_sensitive_values: true
+  project_ids_are_not_tags: true
+  provenance_required: true
+  provenance_types:
+    - curator
+    - authoritative-metadata
+    - rule
+    - model-suggestion

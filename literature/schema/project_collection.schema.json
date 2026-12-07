@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runyu-lab.local/schema/project_collection.schema.json",
+  "title": "Runyu Lab Project Literature Collection",
+  "type": "object",
+  "required": ["schema_version", "project_id", "updated_at", "collection_query", "pinned_papers"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]+$"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "collection_query": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "all_tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "any_tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "exclude_tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "publication_types": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "year_min": {"type": ["integer", "null"]},
+        "year_max": {"type": ["integer", "null"]}
+      }
+    },
+    "pinned_papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["paper_id", "roles", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "paper_id": {"type": "string"},
+          "version_id": {"type": ["string", "null"]},
+          "roles": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "status": {"enum": ["candidate", "included", "excluded", "superseded"]},
+          "priority": {"enum": ["critical", "high", "normal", "low"]},
+          "note": {"type": ["string", "null"]},
+          "exclusion_reason": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "frozen_release": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "release_id": {"type": "string"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}

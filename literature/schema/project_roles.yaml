@@ -1,0 +1,28 @@
+schema_version: 1
+updated: '2026-07-30'
+roles:
+  background:
+    description: General context for the project.
+  mechanistic:
+    description: Directly informs a proposed or tested mechanism.
+  methods:
+    description: Guides experimental or analytical methodology.
+  benchmark:
+    description: Provides a comparator, expected range, or validation target.
+  translational:
+    description: Connects mechanism to patient, clinical, or therapeutic relevance.
+  contradictory:
+    description: Reports evidence that conflicts with another included result or project assumption.
+  null:
+    description: Reports an important null or negative result.
+  protocol:
+    description: Operational protocol or reproducible procedure.
+  dataset-source:
+    description: Provides data reused or inspected by the project.
+  excluded:
+    description: Screened but excluded; exclusion reason is required.
+constraints:
+  multiple_roles_allowed: true
+  exclusion_reason_required_for: [excluded]
+  curator_note_required_for: [contradictory, null, excluded]
+  role_does_not_change_canonical_tags: true

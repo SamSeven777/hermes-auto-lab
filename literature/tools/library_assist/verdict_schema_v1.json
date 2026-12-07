@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runyu-lab.local/schemas/library-assisted-verdict-v1.json",
+  "title": "Lily-assisted literature curator verdict v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query_id",
+    "assisted_outcome",
+    "selected_pilot_ids",
+    "support_state",
+    "evidence_routes",
+    "rationale",
+    "provenance_paths"
+  ],
+  "properties": {
+    "query_id": {"type": "string", "minLength": 1},
+    "assisted_outcome": {"enum": ["matches", "no_confident_match"]},
+    "selected_pilot_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^P[0-9]+$"}},
+    "support_state": {"enum": ["supported", "contradicted", "absent", "unknown"]},
+    "evidence_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["paper_id", "pilot_id", "version_id", "file_sha256", "pdf_page", "printed_page_label", "block_id", "char_start", "char_end", "page_artifact_path", "source_pdf_path", "section_path", "quote"],
+        "properties": {
+          "paper_id": {"type": "string", "minLength": 1},
+          "pilot_id": {"type": "string", "pattern": "^P[0-9]+$"},
+          "version_id": {"type": "string", "minLength": 1},
+          "file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "pdf_page": {"type": "integer", "minimum": 1},
+          "printed_page_label": {"type": ["string", "null"]},
+          "block_id": {"type": "string", "minLength": 1},
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 1},
+          "page_artifact_path": {"type": "string", "minLength": 1},
+          "source_pdf_path": {"type": "string", "minLength": 1},
+          "section_path": {"type": ["string", "null"]},
+          "quote": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "rationale": {"type": "string", "minLength": 1},
+    "provenance_paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"assisted_outcome": {"const": "no_confident_match"}}, "required": ["assisted_outcome"]},
+      "then": {"properties": {"selected_pilot_ids": {"maxItems": 0}, "evidence_routes": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"assisted_outcome": {"const": "matches"}}, "required": ["assisted_outcome"]},
+      "then": {"properties": {"selected_pilot_ids": {"minItems": 1}}}
+    }
+  ]
+}

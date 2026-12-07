@@ -1,0 +1,4 @@
+description: Writes and maintains bioinformatics pipelines in Python and Bash. Manages
+  raw/processed data on /srv/ and bioHPC via SSH. Submits and monitors SLURM jobs.
+  Maintains the project task log.
+description_auto: false

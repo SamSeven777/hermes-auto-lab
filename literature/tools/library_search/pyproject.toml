@@ -1,0 +1,16 @@
+[project]
+name = "runyu-library-search"
+version = "0.1.0"
+description = "Bounded SQLite FTS5 exact, lexical, and fuzzy retrieval pilot"
+requires-python = ">=3.12"
+dependencies = ["RapidFuzz==3.13.0"]
+
+[project.scripts]
+library-search = "library_search.cli:main"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/library_search"]

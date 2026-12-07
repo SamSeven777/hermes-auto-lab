@@ -1,0 +1,4 @@
+description: Analyzes single-cell multiomics data using Scanpy and SnapATAC2. Produces
+  publication-quality figures and Markdown analysis reports. Interprets results in
+  the context of immunology literature.
+description_auto: false

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runyu-lab.local/schema/evidence.schema.json",
+  "title": "Runyu Lab Evidence Record",
+  "type": "object",
+  "required": ["schema_version", "evidence_id", "paper_id", "version_id", "file_sha256", "location", "quote", "evidence_direction", "curation"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "evidence_id": {"type": "string", "pattern": "^evidence:[a-z0-9][a-z0-9._:-]+$"},
+    "paper_id": {"type": "string"},
+    "version_id": {"type": "string"},
+    "chunk_id": {"type": ["string", "null"]},
+    "file_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "claim": {"type": ["string", "null"]},
+    "quote": {"type": "string", "minLength": 1},
+    "evidence_direction": {"enum": ["supportive", "contradictory", "null", "inconclusive", "methodological"]},
+    "organism_system": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "location": {
+      "type": "object",
+      "required": ["pdf_page_start", "pdf_page_end", "section_path", "paragraph_ids", "char_start", "char_end"],
+      "additionalProperties": false,
+      "properties": {
+        "pdf_page_start": {"type": "integer", "minimum": 1},
+        "pdf_page_end": {"type": "integer", "minimum": 1},
+        "printed_page_start": {"type": ["string", "null"]},
+        "printed_page_end": {"type": ["string", "null"]},
+        "section_path": {"type": "array", "items": {"type": "string"}},
+        "paragraph_ids": {"type": "array", "items": {"type": "string"}},
+        "char_start": {"type": "integer", "minimum": 0},
+        "char_end": {"type": "integer", "minimum": 0},
+        "bounding_boxes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["page", "x0", "y0", "x1", "y1"],
+            "additionalProperties": false,
+            "properties": {
+              "page": {"type": "integer", "minimum": 1},
+              "x0": {"type": "number"}, "y0": {"type": "number"},
+              "x1": {"type": "number"}, "y1": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parser": {"type": "string"},
+        "parser_version": {"type": "string"},
+        "config_hash": {"type": ["string", "null"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "curation": {
+      "type": "object",
+      "required": ["curator", "created_at", "verification_status"],
+      "additionalProperties": false,
+      "properties": {
+        "curator": {"type": "string"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "verification_status": {"enum": ["machine-extracted", "curator-verified", "needs-review"]},
+        "note": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

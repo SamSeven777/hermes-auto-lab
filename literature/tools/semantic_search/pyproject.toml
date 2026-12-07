@@ -1,0 +1,15 @@
+[project]
+name = "runyu-semantic-search"
+version = "0.1.0"
+description = "Read-only semantic retrieval pilot over the Runyu Lab central literature library"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.1.3",
+]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semantic_search"]

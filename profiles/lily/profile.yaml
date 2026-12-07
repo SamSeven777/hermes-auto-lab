@@ -1,0 +1,4 @@
+description: Searches PubMed, bioRxiv, and journal portals for immunology and AI research.
+  Downloads PDFs, maintains the literature registry, and feeds Dify knowledge base.
+  Produces structured paper summaries and weekly digests.
+description_auto: false
